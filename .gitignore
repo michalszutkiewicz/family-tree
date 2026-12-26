@@ -1,0 +1,34 @@
+# Dependencies & build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Environment variables & logs
+.env
+.env.local
+.env.*
+*.log
+npm-debug.log*
+
+# Local private family tree backups, JSON exports & rendered images
+backups/
+exports/
+*.backup.json
+*.json
+!package.json
+!package-lock.json
+!tsconfig.json
+!tsconfig.app.json
+!tsconfig.node.json
+*.png
+*.jpg
+*.jpeg
+*.webp
+!public/favicon-16x16.png
+!src/assets/familytree-logo.png

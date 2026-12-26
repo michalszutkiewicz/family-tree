@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, Cambria, serif;
+  --font-cormorant: 'Cormorant Garamond', Georgia, Cambria, serif;
+  --font-lora: 'Lora', Georgia, Cambria, serif;
+  --font-cinzel: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+}
+
+/* ============================================================================
+   Unified Poster & Workspace Theme Variables (`data-theme` on canvas root)
+   ============================================================================ */
+[data-theme="technical"] {
+  --poster-bg: #faf8f5;
+  --poster-frame: #4a3728;
+  --poster-accent: #10b981;
+  --poster-edge: #4a3728;
+  --poster-edge-width: 2;
+  --poster-name-font: var(--font-sans);
+  --poster-name-color: #0f172a;
+  --poster-years-color: #64748b;
+  --poster-avatar-border: #cbd5e1;
+  --poster-avatar-bg: #f1f5f9;
+  --poster-avatar-text: #334155;
+  --poster-pill-bg: rgba(250, 248, 245, 0.95);
+  --poster-pill-border: rgba(107, 79, 58, 0.35);
+  --poster-pill-text: #4a3728;
+}
+
+.dark [data-theme="technical"] {
+  --poster-bg: #0c1112;
+  --poster-name-color: #f1f5f9;
+  --poster-years-color: #94a3b8;
+  --poster-pill-bg: rgba(15, 23, 42, 0.95);
+  --poster-pill-border: rgba(185, 159, 137, 0.35);
+  --poster-pill-text: #d7c4b3;
+}
+
+[data-theme="vintage"] {
+  --poster-bg: #F4EFE6;
+  --poster-frame: #6B543A;
+  --poster-accent: #8C6D46;
+  --poster-edge: #5C4A32;
+  --poster-edge-width: 1.5;
+  --poster-name-font: var(--font-cormorant);
+  --poster-name-color: #2E2218;
+  --poster-years-color: #6B543A;
+  --poster-avatar-border: #8C6D46;
+  --poster-avatar-bg: #EAE1D2;
+  --poster-avatar-text: #4A3728;
+  --poster-pill-bg: #F4EFE6;
+  --poster-pill-border: rgba(107, 84, 58, 0.42);
+  --poster-pill-text: #4A3728;
+}
+
+[data-theme="botanical"] {
+  --poster-bg: #FAF9F6;
+  --poster-frame: #2D4C3B;
+  --poster-accent: #5F7A61;
+  --poster-edge: #4A6B53;
+  --poster-edge-width: 1.5;
+  --poster-name-font: var(--font-lora);
+  --poster-name-color: #1F3A2E;
+  --poster-years-color: #5F7A61;
+  --poster-avatar-border: #2D4C3B;
+  --poster-avatar-bg: #EEF2EC;
+  --poster-avatar-text: #2D4C3B;
+  --poster-pill-bg: #FAF9F6;
+  --poster-pill-border: rgba(74, 107, 83, 0.38);
+  --poster-pill-text: #2D4C3B;
+}
+
+[data-theme="luxury"] {
+  --poster-bg: #10201C;
+  --poster-frame: #D4AF37;
+  --poster-accent: #C5A059;
+  --poster-edge: rgba(212, 175, 55, 0.8);
+  --poster-edge-width: 1.5;
+  --poster-name-font: var(--font-cinzel);
+  --poster-name-color: #F3EFE6;
+  --poster-years-color: #C5A059;
+  --poster-avatar-border: #D4AF37;
+  --poster-avatar-bg: #18302A;
+  --poster-avatar-text: #D4AF37;
+  --poster-pill-bg: #10201C;
+  --poster-pill-border: rgba(212, 175, 55, 0.55);
+  --poster-pill-text: #D4AF37;
+}
+
+/* Ensure React Flow canvas uses explicit template color rather than prefers-color-scheme */
+.react-flow {
+  --xy-background-color-default: transparent;
+}
+
+/* Deterministic layer stacking inside React Flow viewport so dynamic SVG backdrops sit cleanly beneath edges & nodes */
+.react-flow__viewport > .family-svg-backdrop {
+  z-index: 0;
+}
+
+.react-flow__edges {
+  z-index: 1;
+}
+
+.react-flow__nodes {
+  z-index: 2;
+}
+
+.react-flow__edgelabel-renderer {
+  z-index: 3;
+}
+
+/* Clean print-export mode: hide all editing chrome during PNG/PDF rasterization */
+.is-exporting-poster .react-flow__handle,
+.is-exporting-poster .react-flow__controls,
+.is-exporting-poster .react-flow__minimap,
+.is-exporting-poster .poster-edit-chrome {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+.is-exporting-poster .poster-selected-ring {
+  box-shadow: none !important;
+  outline: none !important;
+  transform: none !important;
+}
+
+/* Polish React Flow controls styling */
+.react-flow__controls {
+  overflow: hidden;
+}
+
+.react-flow__controls-button {
+  background: transparent !important;
+  border-bottom-color: rgba(148, 163, 184, 0.25) !important;
+  color: #334155 !important;
+}
+
+.dark .react-flow__controls-button {
+  color: #cbd5e1 !important;
+}
+
+.react-flow__controls-button:hover {
+  background: rgba(148, 163, 184, 0.14) !important;
+}
+
+.react-flow__controls-button svg {
+  fill: currentColor;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 150ms ease-out;
+}
